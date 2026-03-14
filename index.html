@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Veggie Trade</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">🥕</span>
+        <div>
+          <h1>Fresh Veggie Trade</h1>
+          <p>Fast billing and menu management</p>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <button class="nav-btn" data-section="shop-section">Shop</button>
+        <button class="nav-btn" data-section="manage-section">Manage Menu</button>
+        <button class="nav-btn" data-section="report-section">Monthly Report</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Shop / Billing section -->
+      <section id="shop-section" class="section active">
+        <div class="layout">
+          <div class="panel menu-panel">
+            <div class="panel-header">
+              <h2>Vegetable Menu</h2>
+              <input id="searchInput" class="search-input" type="text" placeholder="Search vegetables..." />
+            </div>
+            <div id="vegList" class="card-grid">
+              <!-- JS will inject vegetable cards here -->
+            </div>
+          </div>
+
+          <div class="panel cart-panel">
+            <div class="panel-header">
+              <h2>Current Bill</h2>
+              <button id="clearCartBtn" class="ghost-btn">Clear Cart</button>
+            </div>
+            <div class="cart-body">
+              <table class="cart-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="cartItems">
+                  <!-- JS will inject cart rows -->
+                </tbody>
+              </table>
+              <div class="cart-summary">
+                <div>
+                  <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotalValue">₹0.00</span>
+                  </div>
+                  <div class="summary-row">
+                    <span>GST (5%)</span>
+                    <span id="taxValue">₹0.00</span>
+                  </div>
+                  <div class="summary-row total">
+                    <span>Grand Total</span>
+                    <span id="grandTotalValue">₹0.00</span>
+                  </div>
+                </div>
+                <div class="summary-actions">
+                  <button id="printBillBtn" class="secondary-btn">Print Bill</button>
+                  <button id="payNowBtn" class="primary-btn">Pay Now (QR)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manage menu (CRUD) section -->
+      <section id="manage-section" class="section">
+        <div class="layout-single">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Manage Vegetable Menu</h2>
+            </div>
+            <div class="manage-layout">
+              <form id="vegForm" class="veg-form">
+                <input type="hidden" id="vegId" />
+                <div class="form-row">
+                  <label for="vegName">Name</label>
+                  <input id="vegName" type="text" required />
+                </div>
+                <div class="form-row inline">
+                  <div>
+                    <label for="vegPrice">Price (₹)</label>
+                    <input id="vegPrice" type="number" step="0.01" min="0" required />
+                  </div>
+                  <div>
+                    <label for="vegUnit">Unit</label>
+                    <input id="vegUnit" type="text" placeholder="kg / piece" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="vegImage">Image URL</label>
+                  <input id="vegImage" type="url" placeholder="https://example.com/tomato.jpg" />
+                </div>
+                <div class="form-row">
+                  <label for="vegCategory">Category</label>
+                  <input id="vegCategory" type="text" placeholder="Leafy, Root, etc." />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="primary-btn" id="saveVegBtn">Save Item</button>
+                  <button type="button" class="ghost-btn" id="resetVegFormBtn">Reset</button>
+                </div>
+              </form>
+
+              <div class="panel manage-list">
+                <div class="panel-header small">
+                  <h3>Current Menu Items</h3>
+                </div>
+                <table class="cart-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Price</th>
+                      <th>Unit</th>
+                      <th>Category</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="manageVegList">
+                    <!-- JS will inject rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly report section -->
+      <section id="report-section" class="section">
+        <div class="layout-single">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Monthly Sales Report</h2>
+              <div class="report-filter">
+                <label for="reportMonth">Month</label>
+                <input type="month" id="reportMonth" />
+                <button id="refreshReportBtn" class="secondary-btn">Refresh</button>
+              </div>
+            </div>
+            <div class="report-body">
+              <div class="report-summary">
+                <div class="summary-row total">
+                  <span>Total Sales</span>
+                  <span id="reportTotalSales">₹0.00</span>
+                </div>
+                <div class="summary-row">
+                  <span>Total Bills</span>
+                  <span id="reportTotalBills">0</span>
+                </div>
+              </div>
+              <h3>Top Items</h3>
+              <table class="cart-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="reportItems">
+                  <!-- JS will inject rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>Scan to Pay</h2>
+      <p>Use your UPI / banking app to scan the QR code and complete the payment.</p>
+      <div class="qr-box">
+        <!-- You can replace this placeholder with your own QR image -->
+        <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Fresh%20Veggie%20Trade%20Payment" alt="Payment QR Code" />
+      </div>
+      <div class="modal-actions">
+        <button id="completePaymentBtn" class="primary-btn">Payment Completed</button>
+        <button id="closeQrModalBtn" class="ghost-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

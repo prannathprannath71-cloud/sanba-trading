@@ -1,0 +1,23 @@
+{
+  "name": "veg-trading-website",
+  "version": "1.0.0",
+  "description": "Vegetable trading web app with Node, Express and SQLite backend plus HTML/CSS/JS frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "vegetables",
+    "billing",
+    "express",
+    "sqlite",
+    "qr"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "sqlite3": "^5.1.7"
+  }
+}
+
